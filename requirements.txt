@@ -1,0 +1,51 @@
+import streamlit as st
+import yfinance as yf
+import pandas as pd
+import datetime
+st.set_page_config(page_title="企業情報・投資分析ダッシュボード", layout="wide")
+st.title("📊 企業情報・投資分析ダッシュボード")
+st.markdown("Yahoo Finance APIからリアルタイムで企業の財務・株価データを取得します。")
+st.sidebar.header("条件設定")
+ticker = st.sidebar.text_input(
+"ティッカーシンボルを入力",
+value="NVDA",
+help="米国株例: NVDA, SOUN / 日本株例: 9432.T"
+).strip()
+days = st.sidebar.slider("株価チャートの表示期間（日数）", min_value=30, max_value=1825, value=365)
+start_date = datetime.date.today() - datetime.timedelta(days=days)
+end_date = datetime.date.today()
+if ticker:
+try:
+with st.spinner('データを取得中...'):
+stock = yf.Ticker(ticker)
+info = stock.info
+company_name = info.get("longName", ticker)
+currency = info.get("currency", "USD")
+st.header(f"{company_name} ({ticker.upper()})")
+m1, m2, m3, m4 = st.columns(4)
+current_price = info.get("currentPrice", info.get("regularMarketPrice", None))import streamlit as st
+import yfinance as yf
+import pandas as pd
+import datetime
+st.set_page_config(page_title="企業情報・投資分析ダッシュボード", layout="wide")
+st.title("📊 企業情報・投資分析ダッシュボード")
+st.markdown("Yahoo Finance APIからリアルタイムで企業の財務・株価データを取得します。")
+st.sidebar.header("条件設定")
+ticker = st.sidebar.text_input(
+"ティッカーシンボルを入力",
+value="NVDA",
+help="米国株例: NVDA, SOUN / 日本株例: 9432.T"
+).strip()
+days = st.sidebar.slider("株価チャートの表示期間（日数）", min_value=30, max_value=1825, value=365)
+start_date = datetime.date.today() - datetime.timedelta(days=days)
+end_date = datetime.date.today()
+if ticker:
+try:
+with st.spinner('データを取得中...'):
+stock = yf.Ticker(ticker)
+info = stock.info
+company_name = info.get("longName", ticker)
+currency = info.get("currency", "USD")
+st.header(f"{company_name} ({ticker.upper()})")
+m1, m2, m3, m4 = st.columns(4)
+current_price = info.get("currentPrice", info.get("regularMarketPrice", None))
